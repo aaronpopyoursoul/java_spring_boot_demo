@@ -1,0 +1,16 @@
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/application/internal/commandservices/POL_APP_APRVCommandServiceTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/application/internal/commandservices/POL_APP_CMDCommandServiceTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/application/internal/commandservices/POL_APP_UPDCommandServiceTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/application/internal/queryservices/POL_APP_QRYQueryServiceTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationApiIT.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationQueryApiIT.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationReviewApiIT.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationUpdateApiIT.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/infrastructure/repository/InsuranceApplicationRepositoryImplIT.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/rest/InsuranceWorkbenchControllerTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_APRVControllerTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_CMDControllerTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_QRYControllerTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_UPDControllerTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/policyapplication/interfaces/transform/InsuranceApplicationConverterTest.java
+/Users/aaron/java_spring_boot_demo/src/test/java/com/example/financial/insurance/support/AbstractMySqlContainerIT.java

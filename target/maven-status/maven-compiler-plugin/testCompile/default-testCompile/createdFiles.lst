@@ -1,0 +1,10 @@
+com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationQueryApiIT$1.class
+com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_QRYControllerTest.class
+com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationReviewApiIT$1.class
+com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationApiIT$1.class
+com/example/financial/insurance/policyapplication/application/internal/commandservices/POL_APP_CMDCommandServiceTest.class
+com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationApiIT.class
+com/example/financial/insurance/policyapplication/infrastructure/repository/InsuranceApplicationRepositoryImplIT.class
+com/example/financial/insurance/support/AbstractMySqlContainerIT.class
+com/example/financial/insurance/policyapplication/interfaces/rest/POL_APP_QRYControllerTest$StubQueryService.class
+com/example/financial/insurance/policyapplication/e2e/InsuranceApplicationReviewApiIT$2.class
