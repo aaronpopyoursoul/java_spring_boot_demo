@@ -64,6 +64,20 @@ http://localhost:8080/insurance/workbench
 http://localhost:8080/swagger-ui.html
 ```
 
+若要直接在 Swagger UI 測試受保護 API，建議依照以下順序操作：
+
+1. 展開 `Authentication` 區塊，先執行 `POST /api/v1/auth/login`
+2. 使用 `applicant01 / Applicant123!` 或 `reviewer01 / Reviewer123!` 取得 `ACCESS_TOKEN`
+3. 點右上角 `Authorize`
+4. 只貼入 JWT token 本體，或貼入 `Bearer <token>`
+5. 成功授權後，再執行 create/query/update/review 等受保護 API
+
+建議測試流程：
+
+1. 用 `applicant01` 測 `create`、`query`、`update`
+2. 用 `reviewer01` 測 `query`、`review`
+3. 用 `GET /api/v1/auth/me` 確認目前 token 對應的帳號與角色
+
 ## 文件索引
 
 1. [docs/workbench-user-guide.md](docs/workbench-user-guide.md) - JSP 工作台操作手冊與 Playwright 驗收方式
@@ -71,6 +85,14 @@ http://localhost:8080/swagger-ui.html
 3. [docs/authentication-and-authorization.md](docs/authentication-and-authorization.md) - JWT login、角色矩陣與權限邊界
 4. [docs/database-schema.md](docs/database-schema.md) - 資料表關係、主要欄位與 SQL 範例
 5. [docs/database-connection.md](docs/database-connection.md) - 本機資料庫工具可直接使用的連線資訊
+
+## HTTP 範例
+
+可直接用 VS Code REST Client 或 IntelliJ HTTP Client 執行：
+
+1. [http/policy-application-api.http](http/policy-application-api.http) - 總覽入口與使用說明
+2. [http/applicant-workflow.http](http/applicant-workflow.http) - APPLICANT 的 login / me / create / query / update
+3. [http/reviewer-workflow.http](http/reviewer-workflow.http) - REVIEWER 的 login / me / query / review
 
 ## Flyway Migration
 

@@ -1,0 +1,46 @@
+@baseUrl = http://localhost:8080
+@reviewerUsername = reviewer01
+@reviewerPassword = Reviewer123!
+@reviewerToken =
+@applicationId = 請先填入 applicant 流程建立成功的 APPLICATION_ID
+
+### REVIEWER 登入並取得 JWT
+# @name reviewerLogin
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "USERNAME": "{{reviewerUsername}}",
+  "PASSWORD": "{{reviewerPassword}}"
+}
+
+> {%
+client.global.set("reviewerToken", response.body.DATA.ACCESS_TOKEN);
+%}
+
+### 查詢目前登入的 REVIEWER 使用者資訊
+GET {{baseUrl}}/api/v1/auth/me
+Authorization: Bearer {{reviewerToken}}
+
+### REVIEWER 查詢待審案件
+POST {{baseUrl}}/api/v1/insurance/policy-applications/query
+Content-Type: application/json
+Authorization: Bearer {{reviewerToken}}
+
+{
+  "APPLICATION_ID": "{{applicationId}}",
+  "PAGE_NO": 1,
+  "PAGE_SIZE": 10,
+  "SORT_DIRECTION": "DESC"
+}
+
+### 審核投保申請
+POST {{baseUrl}}/api/v1/insurance/policy-applications/review
+Content-Type: application/json
+Authorization: Bearer {{reviewerToken}}
+
+{
+  "APPLICATION_ID": "{{applicationId}}",
+  "TARGET_STATUS": "APPROVED",
+  "DOCUMENTS_CONFIRMED": true
+}

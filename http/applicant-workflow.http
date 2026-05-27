@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:8080
+@applicantUsername = applicant01
+@applicantPassword = Applicant123!
+@applicantToken =
+@applicationId = 請先用建立API取得APPLICATION_ID
+
+### APPLICANT 登入並取得 JWT
+# @name applicantLogin
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "USERNAME": "{{applicantUsername}}",
+  "PASSWORD": "{{applicantPassword}}"
+}
+
+> {%
+client.global.set("applicantToken", response.body.DATA.ACCESS_TOKEN);
+%}
+
+### 查詢目前登入的 APPLICANT 使用者資訊
+GET {{baseUrl}}/api/v1/auth/me
+Authorization: Bearer {{applicantToken}}
+
+### 建立投保申請
+POST {{baseUrl}}/api/v1/insurance/policy-applications
+Content-Type: application/json
+Authorization: Bearer {{applicantToken}}
+
+{
+  "APPLICANT_ID_NO": "A123456789",
+  "APPLICANT_NAME": "王大明",
+  "APPLICANT_GENDER": "MALE",
+  "APPLICANT_BIRTHDATE": "1985-06-15",
+  "RELATIONSHIP_TO_INSURED": "SELF",
+  "INSURED_ID_NO": "A123456789",
+  "INSURED_NAME": "王大明",
+  "INSURED_GENDER": "MALE",
+  "INSURED_BIRTHDATE": "1985-06-15",
+  "PRODUCT_CODE": "LIFE001",
+  "SUM_INSURED": 500000.00,
+  "ANNUAL_PREMIUM": 20000.00,
+  "CONTACT_PHONE": "0912345678"
+}
+
+### 查詢投保申請
+POST {{baseUrl}}/api/v1/insurance/policy-applications/query
+Content-Type: application/json
+Authorization: Bearer {{applicantToken}}
+
+{
+  "APPLICANT_ID_NO": "A123456789",
+  "PAGE_NO": 1,
+  "PAGE_SIZE": 10,
+  "SORT_DIRECTION": "DESC"
+}
+
+### 修改投保申請
+PUT {{baseUrl}}/api/v1/insurance/policy-applications/{{applicationId}}
+Content-Type: application/json
+Authorization: Bearer {{applicantToken}}
+
+{
+  "APPLICANT_ID_NO": "A123456789",
+  "APPLICANT_NAME": "王大明",
+  "APPLICANT_GENDER": "MALE",
+  "APPLICANT_BIRTHDATE": "1985-06-15",
+  "RELATIONSHIP_TO_INSURED": "SPOUSE",
+  "INSURED_ID_NO": "B223456789",
+  "INSURED_NAME": "王小美",
+  "INSURED_GENDER": "FEMALE",
+  "INSURED_BIRTHDATE": "1978-04-08",
+  "PRODUCT_CODE": "LIFE002",
+  "SUM_INSURED": 1800000.00,
+  "ANNUAL_PREMIUM": 70000.00,
+  "CONTACT_PHONE": "0933555777"
+}

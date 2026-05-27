@@ -1,117 +1,17 @@
-@baseUrl = http://localhost:8080
-@applicantUsername = applicant01
-@applicantPassword = Applicant123!
-@reviewerUsername = reviewer01
-@reviewerPassword = Reviewer123!
-@applicantToken = 
-@reviewerToken = 
-@applicationId = 請先用建立API取得APPLICATION_ID
+### HTTP 範例索引
 
-### APPLICANT 登入並取得 JWT
-# @name applicantLogin
-POST {{baseUrl}}/api/v1/auth/login
-Content-Type: application/json
+請依角色使用對應檔案：
 
-{
-  "USERNAME": "{{applicantUsername}}",
-  "PASSWORD": "{{applicantPassword}}"
-}
+1. applicant 流程：./applicant-workflow.http
+2. reviewer 流程：./reviewer-workflow.http
 
-> {%
-client.global.set("applicantToken", response.body.DATA.ACCESS_TOKEN);
-%}
+建議順序：
 
-### REVIEWER 登入並取得 JWT
-# @name reviewerLogin
-POST {{baseUrl}}/api/v1/auth/login
-Content-Type: application/json
+1. 先用 applicant 流程建立案件，記下 APPLICATION_ID
+2. 再用 applicant 流程查詢或修改該案件
+3. 最後用 reviewer 流程查詢並審核同一筆案件
 
-{
-  "USERNAME": "{{reviewerUsername}}",
-  "PASSWORD": "{{reviewerPassword}}"
-}
+展示帳號：
 
-> {%
-client.global.set("reviewerToken", response.body.DATA.ACCESS_TOKEN);
-%}
-
-### 查詢目前登入的 APPLICANT 使用者資訊
-GET {{baseUrl}}/api/v1/auth/me
-Authorization: Bearer {{applicantToken}}
-
-### 建立投保申請
-POST {{baseUrl}}/api/v1/insurance/policy-applications
-Content-Type: application/json
-Authorization: Bearer {{applicantToken}}
-
-{
-  "APPLICANT_ID_NO": "A123456789",
-  "APPLICANT_NAME": "王大明",
-  "APPLICANT_GENDER": "MALE",
-  "APPLICANT_BIRTHDATE": "1985-06-15",
-  "RELATIONSHIP_TO_INSURED": "SELF",
-  "INSURED_ID_NO": "A123456789",
-  "INSURED_NAME": "王大明",
-  "INSURED_GENDER": "MALE",
-  "INSURED_BIRTHDATE": "1985-06-15",
-  "PRODUCT_CODE": "LIFE001",
-  "SUM_INSURED": 500000.00,
-  "ANNUAL_PREMIUM": 20000.00,
-  "CONTACT_PHONE": "0912345678"
-}
-
-### 查詢投保申請
-POST {{baseUrl}}/api/v1/insurance/policy-applications/query
-Content-Type: application/json
-Authorization: Bearer {{applicantToken}}
-
-{
-  "APPLICANT_ID_NO": "A123456789",
-  "PAGE_NO": 1,
-  "PAGE_SIZE": 10,
-  "SORT_DIRECTION": "DESC"
-}
-
-### 修改投保申請
-PUT {{baseUrl}}/api/v1/insurance/policy-applications/{{applicationId}}
-Content-Type: application/json
-Authorization: Bearer {{applicantToken}}
-
-{
-  "APPLICANT_ID_NO": "A123456789",
-  "APPLICANT_NAME": "王大明",
-  "APPLICANT_GENDER": "MALE",
-  "APPLICANT_BIRTHDATE": "1985-06-15",
-  "RELATIONSHIP_TO_INSURED": "SPOUSE",
-  "INSURED_ID_NO": "B223456789",
-  "INSURED_NAME": "王小美",
-  "INSURED_GENDER": "FEMALE",
-  "INSURED_BIRTHDATE": "1978-04-08",
-  "PRODUCT_CODE": "LIFE002",
-  "SUM_INSURED": 1800000.00,
-  "ANNUAL_PREMIUM": 70000.00,
-  "CONTACT_PHONE": "0933555777"
-}
-
-### REVIEWER 查詢待審案件
-POST {{baseUrl}}/api/v1/insurance/policy-applications/query
-Content-Type: application/json
-Authorization: Bearer {{reviewerToken}}
-
-{
-  "APPLICATION_ID": "{{applicationId}}",
-  "PAGE_NO": 1,
-  "PAGE_SIZE": 10,
-  "SORT_DIRECTION": "DESC"
-}
-
-### 審核投保申請
-POST {{baseUrl}}/api/v1/insurance/policy-applications/review
-Content-Type: application/json
-Authorization: Bearer {{reviewerToken}}
-
-{
-  "APPLICATION_ID": "{{applicationId}}",
-  "TARGET_STATUS": "APPROVED",
-  "DOCUMENTS_CONFIRMED": true
-}
+1. applicant01 / Applicant123!
+2. reviewer01 / Reviewer123!
